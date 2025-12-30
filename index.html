@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hospital San Juan de Dios</title>
+
+<style>
+:root{
+    --celeste:#6ec6ff;
+    --celeste-oscuro:#4aa3df;
+    --fondo: rgba(255,255,255,0.95);
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(240,248,255,0.85),rgba(240,248,255,0.85)),
+        url("img1.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* HEADER */
+header{
+    background:var(--fondo);
+    padding:20px;
+    text-align:center;
+    border-bottom:4px solid var(--celeste);
+}
+header h1{
+    margin:0;
+    color:var(--celeste-oscuro);
+}
+
+/* MENU */
+nav{
+    background:var(--celeste);
+    padding:12px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+nav button{
+    background:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+nav button:hover{
+    background:#e3f4ff;
+}
+
+/* SECCIONES */
+section{ display:none; padding:30px; }
+section.active{ display:block; }
+
+.card{
+    background:var(--fondo);
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* TABLA */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ccc;
+    text-align:center;
+}
+th{ background:#e8f6ff; }
+
+.btn{
+    background:var(--celeste-oscuro);
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.btn:hover{ background:#2f89c7; }
+
+input,select{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+}
+
+/* FOOTER */
+footer{
+    background:var(--celeste);
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HOSPITAL SAN JUAN DE DIOS</h1>
+</header>
+
+<nav>
+    <button onclick="mostrar('citas')">Citas Disponibles</button>
+    <button onclick="mostrar('hc')">Consultar H.C</button>
+    <button onclick="mostrar('historial')">Historial de Citas</button>
+    <button onclick="mostrar('emergencia')">Paciente Emergencia</button>
+    <button onclick="mostrar('hospitalizacion')">Hospitalización</button>
+    <button onclick="mostrar('servicios')">Cartera de Servicios</button>
+    <button onclick="mostrar('referencias')">Consultar Referencias</button>
+</nav>
+
+<!-- CITAS -->
+<section id="citas" class="active">
+<div class="card">
+<h2>Citas Disponibles</h2>
+
+<label>Área:</label>
+<select>
+<option>Todos</option>
+<option>Ginecología</option>
+<option>Medicina</option>
+<option>Cardiología</option>
+<option>Psicología</option>
+<option>Cirugía</option>
+</select>
+
+<button class="btn" onclick="alert('Citas encontradas correctamente')">Buscar</button>
+
+<table>
+<tr>
+<th>Fecha</th><th>Médico</th><th>Área</th><th>Cupos</th><th>Acción</th>
+</tr>
+<tr>
+<td>31/12/2025</td>
+<td>Ramos Nique Victor</td>
+<td>Ginecología</td>
+<td style="color:red"><b>AGOTADO</b></td>
+<td>-</td>
+</tr>
+<tr>
+<td>31/12/2025</td>
+<td>Pineda Rodriguez Adan</td>
+<td>Cardiología</td>
+<td>7</td>
+<td><button class="btn" onclick="reservar()">Reservar</button></td>
+</tr>
+<tr>
+<td>31/12/2025</td>
+<td>Flores Gutierrez Deysi</td>
+<td>Medicina</td>
+<td>15</td>
+<td><button class="btn" onclick="reservar()">Reservar</button></td>
+</tr>
+<tr>
+<td>31/12/2025</td>
+<td>Flores Ramos Bertha</td>
+<td>Psicología</td>
+<td>12</td>
+<td><button class="btn" onclick="reservar()">Reservar</button></td>
+</tr>
+<tr>
+<td>31/12/2025</td>
+<td>Moquillaza Muchaypiña José</td>
+<td>Cirugía</td>
+<td>10</td>
+<td><button class="btn" onclick="reservar()">Reservar</button></td>
+</tr>
+</table>
+</div>
+</section>
+
+<!-- HC -->
+<section id="hc">
+<div class="card">
+<h2>Consulta Historia Clínica</h2>
+<input id="dniHC" placeholder="DNI">
+<input placeholder="Apellido Paterno">
+<input placeholder="Apellido Materno">
+<input placeholder="Nombres">
+<button class="btn" onclick="buscarPaciente()">Buscar</button>
+</div>
+</section>
+
+<section id="historial">
+<div class="card">
+<h2>Historial de Citas</h2>
+<input id="dniHistorial" placeholder="Ingrese DNI">
+<button class="btn" onclick="buscarPaciente()">Buscar</button>
+</div>
+</section>
+
+<section id="emergencia">
+<div class="card">
+<h2>Paciente Emergencia</h2>
+<input id="dniEmergencia" placeholder="Buscar por DNI o Nombre">
+<button class="btn" onclick="buscarPaciente()">Buscar</button>
+</div>
+</section>
+
+<section id="hospitalizacion">
+<div class="card">
+<h2>Hospitalización</h2>
+<input id="dniHosp" placeholder="Buscar por DNI o Nombre">
+<button class="btn" onclick="buscarPaciente()">Buscar</button>
+</div>
+</section>
+
+<section id="servicios">
+<div class="card">
+<h2>Cartera de Servicios</h2>
+<select>
+<option>Ginecología</option>
+<option>Medicina</option>
+<option>Pediatría</option>
+<option>Cirugía</option>
+<option>Psicología</option>
+</select>
+<button class="btn" onclick="alert('Servicios encontrados')">Buscar</button>
+</div>
+</section>
+
+<section id="referencias">
+<div class="card">
+<h2>Consultar Referencias</h2>
+<input id="dniRef" placeholder="DNI">
+<button class="btn" onclick="buscarPaciente()">Buscar</button>
+</div>
+</section>
+
+<footer>
+<p><b>Autor:</b> Ariana Belén Almeida Ramos</p>
+<p><b>Carrera:</b> Ingeniería de Software con Inteligencia Artificial</p>
+<p><b>Contacto:</b> 934 420 851</p>
+<p>Hospital San Juan de Dios © 2025</p>
+</footer>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function buscarPaciente(){
+    alert("Paciente encontrado correctamente");
+}
+
+function reservar(){
+    alert("Cita reservada exitosamente");
+}
+</script>
+
+</body>
+</html>
